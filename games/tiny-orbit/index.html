@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0a0a1e">
+  <meta name="description" content="TINY ORBIT: 작은 행성의 정원사 — 구면 중력 3D 퍼즐 플랫포머 (Three.js WebGL2, 무빌드 ES Modules)">
+  <title>TINY ORBIT: 작은 행성의 정원사</title>
+  <link rel="icon" type="image/webp" href="assets/keyart.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="loading">
+  <div id="app">
+    <canvas id="scene" aria-label="TINY ORBIT 3D 게임 화면"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- 로딩 -->
+    <div id="loading" class="overlay loading" role="status" aria-live="polite">
+      <div class="loading-box">
+        <div class="loading-title">TINY ORBIT</div>
+        <div class="loading-sub" id="loading-label">작은 행성을 빚는 중…</div>
+        <div class="loading-bar"><i id="loading-fill"></i></div>
+      </div>
+    </div>
+
+    <!-- 타이틀 -->
+    <section id="title-screen" class="overlay title hidden" aria-label="타이틀 화면">
+      <div class="title-art" role="img" aria-label="정원사가 작은 이끼 행성에서 빛뿌리 다리를 바라보는 키아트"></div>
+      <div class="title-scrim" aria-hidden="true"></div>
+      <div class="title-wrap">
+        <header class="title-logo">
+          <div class="overline">구면 중력 3D 퍼즐 플랫포머</div>
+          <h1 class="logo-main">TINY ORBIT</h1>
+          <div class="logo-sub"><span aria-hidden="true">✦</span> 작은 행성의 정원사 <span aria-hidden="true">✦</span></div>
+          <p class="logo-tag">마른 별씨앗을 심어, 잠든 세 행성의 정원을 깨워라.</p>
+        </header>
+
+        <nav class="title-menu" aria-label="주요 메뉴">
+          <button id="btn-start" class="btn primary" type="button">정원 가꾸기 시작</button>
+          <div class="toggles">
+            <button id="btn-sound" class="btn small" type="button">소리 · 켜짐</button>
+            <button id="btn-motion" class="btn small" type="button">모션 · 기본</button>
+          </div>
+        </nav>
+
+        <footer class="title-foot">
+          <div class="title-keys">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동</span>
+            <span><kbd>Space</kbd> 점프 · 별빛 부유</span>
+            <span><kbd>E</kbd> 심기 · 도약</span>
+            <span><kbd>R</kbd> 행성 리셋</span>
+            <span><kbd>Esc</kbd> 일시정지</span>
+          </div>
+          <div class="title-ver">v1.0.0 · 3D flagship · Three.js r170 (vendored) · 무빌드 ES Modules</div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-card hud-planet">
+          <span class="hud-kicker" id="hud-planet-num">행성 1 / 3</span>
+          <strong id="hud-planet-name">이끼 행성</strong>
+          <span class="hud-tag" id="hud-planet-tag">잠든 이끼의 첫 정원</span>
+        </div>
+        <div class="hud-card hud-gardens">
+          <span class="hud-kicker">개화한 정원</span>
+          <div class="hud-dots" aria-hidden="true">
+            <i id="hud-dot-0" class="dot moss"></i>
+            <i id="hud-dot-1" class="dot dusk"></i>
+            <i id="hud-dot-2" class="dot core"></i>
+          </div>
+          <b id="hud-bloom">0/3</b>
+        </div>
+        <div class="hud-card hud-seedbox" id="hud-seeds-box">
+          <span class="seed-gem" aria-hidden="true"></span>
+          <span class="hud-kicker">마른 별씨앗</span>
+          <b id="hud-seeds">0</b><span id="hud-seeds-max" class="hud-max"> / 2</span>
+        </div>
+      </div>
+      <div class="hud-bottom">
+        <div id="hud-hint" class="hud-hint">마른 별씨앗을 찾아 모으세요</div>
+        <div class="hud-timebox"><span>시간</span> <b id="hud-time">00:00.0</b></div>
+      </div>
+      <button id="btn-pause-hud" class="hud-pause" type="button" aria-label="일시정지">Ⅱ</button>
+    </div>
+
+    <!-- 모바일 터치 -->
+    <div id="touch-controls" class="touch hidden" aria-hidden="false">
+      <div id="joystick" class="joystick" aria-label="이동 조이스틱">
+        <div class="joy-ring"></div>
+        <div class="joy-knob"></div>
+      </div>
+      <div class="touch-btns">
+        <button id="tbtn-interact" class="tbtn small" type="button">심기·도약</button>
+        <button id="tbtn-jump" class="tbtn jump" type="button">점프</button>
+      </div>
+    </div>
+
+    <!-- 일시정지 -->
+    <section id="pause-screen" class="overlay modal hidden" aria-label="일시정지">
+      <div class="panel">
+        <div class="panel-kicker">잠시 멈춤</div>
+        <h2>일시정지</h2>
+        <p class="panel-sub">별빛이 잠시 흐름을 멈췄어요.</p>
+        <div class="panel-actions">
+          <button id="btn-resume" class="btn primary" type="button">계속하기</button>
+          <button id="btn-reset" class="btn" type="button">현재 행성 리셋 (R)</button>
+          <button id="btn-pause-title" class="btn" type="button">타이틀로</button>
+          <div class="toggles">
+            <button id="btn-sound2" class="btn small" type="button">소리 · 켜짐</button>
+            <button id="btn-motion2" class="btn small" type="button">모션 · 기본</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 승리 -->
+    <section id="victory-screen" class="overlay modal hidden" aria-label="별의 정원 완성">
+      <div class="panel victory">
+        <div class="panel-kicker">세 행성의 정원이 모두 깨어났어요</div>
+        <h2>별의 정원 완성 <span aria-hidden="true">✿</span></h2>
+        <p class="panel-sub">작은 정원사의 빛뿌리가 별과 별을 이었습니다.</p>
+        <dl class="stats">
+          <div><dt>소요 시간</dt><dd id="victory-time">--:--</dd></div>
+          <div><dt>심은 씨앗</dt><dd id="victory-seeds">--</dd></div>
+          <div><dt>점프</dt><dd id="victory-jumps">--</dd></div>
+          <div><dt>별빛 부유</dt><dd id="victory-double">--</dd></div>
+          <div><dt>궤도 도약</dt><dd id="victory-orbit">--</dd></div>
+        </dl>
+        <div class="panel-actions row">
+          <button id="btn-again" class="btn primary" type="button">다시 가꾸기</button>
+          <button id="btn-victory-title" class="btn" type="button">타이틀로</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <noscript><p style="color:#f4ecd8;text-align:center;padding:2rem">TINY ORBIT은 JavaScript(ES Modules + WebGL2)가 필요합니다.</p></noscript>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

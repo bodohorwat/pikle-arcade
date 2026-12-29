@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080d">
+  <meta name="description" content="PIKLE ARCADE — EMBERFALL(2D), TINY ORBIT(3D), PAPER SKY(2.5D) 세 플래그십 게임을 한 곳에서 바로 플레이.">
+  <title>PIKLE ARCADE — 세 차원의 플래그십, 바로 플레이</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M32 10 52 32 32 54 12 32Z' fill='%23ff6b3d'/%3E%3Cpath d='M32 20 43 32 32 44 21 32Z' fill='%23ffd479'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7 17 12 12 17 7 12Z" fill="currentColor"/></svg>
+        </span>
+        <h1>PIKLE ARCADE</h1>
+      </div>
+      <p class="tagline">세 개의 차원, 세 개의 플래그십 — 설치도 로그인도 없이, 바로 플레이</p>
+    </header>
+
+    <main class="grid" aria-label="게임 목록">
+
+      <a class="card" data-game="emberfall" href="./games/emberfall/" aria-label="EMBERFALL 재의 왕관 — 2D 패링 액션 보스러시 플레이">
+        <div class="thumb">
+          <img src="./thumbs/emberfall.webp" alt="EMBERFALL: 재의 왕관 키아트 — 주홍 삿갓 검객과 잿빛 갑주 거인" width="960" height="540" decoding="async">
+          <span class="badge">2D</span>
+          <span class="num" aria-hidden="true">01</span>
+        </div>
+        <div class="body">
+          <div class="names">
+            <h2 class="title">EMBERFALL</h2>
+            <span class="sub">재의 왕관</span>
+          </div>
+          <p class="genre">수묵+불씨 패링 액션 · 보스러시</p>
+          <p class="controls"><kbd>A</kbd><kbd>D</kbd> 이동 <span class="sep">·</span> <kbd>Space</kbd> 점프 <span class="sep">·</span> <kbd>J</kbd> 약 <span class="sep">·</span> <kbd>K</kbd> 강 <span class="sep">·</span> <kbd>L</kbd> 패링 <span class="sep">·</span> <kbd>Shift</kbd> 대시</p>
+          <span class="play">PLAY <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" data-game="tiny-orbit" href="./games/tiny-orbit/" aria-label="TINY ORBIT 작은 행성의 정원사 — 3D 구면 중력 퍼즐 플랫포머 플레이">
+        <div class="thumb">
+          <img src="./thumbs/tiny-orbit.webp" alt="TINY ORBIT: 작은 행성의 정원사 키아트 — 이끼 행성 위의 정원사와 빛뿌리 다리" width="960" height="540" decoding="async">
+          <span class="badge">3D</span>
+          <span class="num" aria-hidden="true">02</span>
+        </div>
+        <div class="body">
+          <div class="names">
+            <h2 class="title">TINY ORBIT</h2>
+            <span class="sub">작은 행성의 정원사</span>
+          </div>
+          <p class="genre">구면 중력 3D 퍼즐 플랫포머 · 세 행성의 정원 깨우기</p>
+          <p class="controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 <span class="sep">·</span> <kbd>Space</kbd> 점프·별빛 부유 <span class="sep">·</span> <kbd>E</kbd> 심기·도약 <span class="sep">·</span> <kbd>R</kbd> 리셋</p>
+          <span class="play">PLAY <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="card" data-game="paper-sky" href="./games/paper-sky/" aria-label="PAPER SKY 종이 하늘의 배 — 2.5D 하이브리드 종이 비행 어드벤처 플레이">
+        <div class="thumb">
+          <img src="./thumbs/paper-sky.webp" alt="PAPER SKY: 종이 하늘의 배 키아트 — 구름 바다 위 종이비행선과 등불 탑" width="960" height="540" decoding="async">
+          <span class="badge">2.5D</span>
+          <span class="num" aria-hidden="true">03</span>
+        </div>
+        <div class="body">
+          <div class="names">
+            <h2 class="title">PAPER SKY</h2>
+            <span class="sub">종이 하늘의 배</span>
+          </div>
+          <p class="genre">2.5D 하이브리드 종이 비행 어드벤처 · 세 등불 탑</p>
+          <p class="controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 조종 <span class="sep">·</span> <kbd>Space</kbd> 바람 가속 <span class="sep">·</span> <kbd>R</kbd> 섬 재출발 <span class="sep">·</span> <kbd>Esc</kbd> 일시정지</p>
+          <span class="play">PLAY <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+    </main>
+
+    <footer class="foot">
+      <span>PC 키보드 · 모바일 터치 지원 (모바일은 가로 화면 권장)</span>
+      <span class="dot" aria-hidden="true">◆</span>
+      <span>2D · 2.5D · 3D</span>
+    </footer>
+  </div>
+</body>
+</html>
